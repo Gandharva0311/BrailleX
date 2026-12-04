@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Translation History — BrailleX</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <a href="#page-main-content" class="skip-link">Skip to translation history</a>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main-content" class="page-content">
+      <section class="card" style="margin-bottom:1.25rem;">
+        <div class="grid-4" style="align-items:end;">
+          <div class="form-group" style="margin:0;">
+            <label for="hist-search">Search Input or Output</label>
+            <input type="search" id="hist-search" class="form-control" placeholder="Search translations...">
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label for="hist-direction">Direction</label>
+            <select id="hist-direction" class="form-control">
+              <option value="all">All Directions</option>
+              <option value="en_to_braille">English → Braille</option>
+              <option value="braille_to_en">Braille → English</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label for="hist-input-type">Input Type</label>
+            <select id="hist-input-type" class="form-control">
+              <option value="all">All Types</option>
+              <option value="text">Text</option>
+              <option value="keyboard">Keyboard</option>
+              <option value="voice">Voice</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label for="hist-sort">Sort by Date</label>
+            <select id="hist-sort" class="form-control">
+              <option value="desc">Newest First</option>
+              <option value="asc">Oldest First</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.6rem;margin-top:1rem;">
+          <button type="button" id="btn-hist-filter" class="btn btn-primary btn-sm">Refresh</button>
+          <button type="button" id="btn-hist-clear" class="btn btn-danger btn-sm">Clear All History</button>
+        </div>
+      </section>
+
+      <section class="card" style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Direction & Type</th>
+              <th>Original Input</th>
+              <th>Translated Output</th>
+              <th>Status</th>
+              <th>Date & Time</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="hist-table-body">
+            <tr><td colspan="6">Loading history...</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/offline_braille.js"></script>
+  <script src="/js/offline_db.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/history.js"></script>
+</body>
+</html>

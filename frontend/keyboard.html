@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Braille Keyboard — BrailleX</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <a href="#page-main-content" class="skip-link">Skip to Braille keyboard</a>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main-content" class="page-content">
+      <div class="grid-2" style="margin-bottom:1.25rem;">
+        <!-- Six-Dot Virtual Keyboard -->
+        <section class="card" aria-labelledby="six-dot-title">
+          <h2 id="six-dot-title" style="margin-top:0;">Interactive Six-Dot Braille Keyboard</h2>
+          <p style="color:var(--text-secondary);font-size:0.92rem;">
+            Click or tap dots 1–6 (or use keyboard: <strong>F/D/S</strong> = 1/2/3, <strong>J/K/L</strong> = 4/5/6, <strong>Enter</strong> = commit cell, <strong>Space</strong> = space).
+          </p>
+
+          <div class="braille-cell-pad" role="group" aria-label="Six-dot Braille cell">
+            <button type="button" class="dot-btn" data-dot="1" aria-pressed="false" aria-label="Braille Dot 1">1</button>
+            <button type="button" class="dot-btn" data-dot="4" aria-pressed="false" aria-label="Braille Dot 4">4</button>
+            <button type="button" class="dot-btn" data-dot="2" aria-pressed="false" aria-label="Braille Dot 2">2</button>
+            <button type="button" class="dot-btn" data-dot="5" aria-pressed="false" aria-label="Braille Dot 5">5</button>
+            <button type="button" class="dot-btn" data-dot="3" aria-pressed="false" aria-label="Braille Dot 3">3</button>
+            <button type="button" class="dot-btn" data-dot="6" aria-pressed="false" aria-label="Braille Dot 6">6</button>
+          </div>
+
+          <div class="card" style="margin-top:1rem;text-align:center;background:var(--bg-elevated);">
+            <div id="preview-cell" style="font-size:2.6rem;line-height:1.1;">⠀</div>
+            <div id="preview-dots" style="font-weight:700;">No dots raised</div>
+            <div id="preview-meaning" style="font-size:0.9rem;color:var(--text-secondary);">Click dots to preview</div>
+          </div>
+
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;margin-top:1rem;">
+            <button type="button" id="kb-enter-cell" class="btn btn-primary">Enter Cell</button>
+            <button type="button" id="kb-space" class="btn btn-secondary">Space</button>
+            <button type="button" id="kb-newline" class="btn btn-secondary">New Line</button>
+            <button type="button" id="kb-backspace" class="btn btn-secondary">Backspace</button>
+            <button type="button" id="kb-clear" class="btn btn-danger">Clear</button>
+          </div>
+        </section>
+
+        <!-- Numeric Braille Keyboard + Live Output -->
+        <section class="card" aria-labelledby="num-kb-title">
+          <h2 id="num-kb-title" style="margin-top:0;">Numeric Braille Keyboard</h2>
+          <p style="color:var(--text-secondary);font-size:0.92rem;">
+            Enter numeric Braille combinations (0–9) with automatic or manual Number Indicator (⠼).
+          </p>
+          <label style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.85rem;">
+            <input type="checkbox" id="num-auto-indicator" checked>
+            <span>Auto-insert Number Indicator (⠼) at start of numbers</span>
+          </label>
+          <div id="numeric-pad-buttons" class="num-pad-grid"></div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;margin-top:0.85rem;">
+            <button type="button" id="num-insert-indicator" class="btn btn-primary btn-sm">Insert ⠼ Indicator</button>
+            <button type="button" id="num-space" class="btn btn-secondary btn-sm">Space</button>
+            <button type="button" id="num-backspace" class="btn btn-secondary btn-sm">Backspace</button>
+            <button type="button" id="num-clear" class="btn btn-danger btn-sm">Clear</button>
+          </div>
+
+          <hr style="margin:1.2rem 0;border:none;border-top:1px solid var(--border-subtle);">
+
+          <div class="form-group">
+            <label for="kb-braille-output">Generated Braille</label>
+            <div id="kb-braille-output" class="braille-display" style="min-height:76px;" aria-live="polite"></div>
+          </div>
+          <div class="form-group">
+            <label for="kb-english-output">Converted English</label>
+            <div id="kb-english-output" class="braille-display" style="min-height:64px;font-family:inherit;font-size:1.15rem;letter-spacing:normal;" aria-live="polite"></div>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" id="kb-decode-save" class="btn btn-primary btn-sm">Save Translation</button>
+            <button type="button" id="kb-copy-braille" class="btn btn-secondary btn-sm">Copy Braille</button>
+            <button type="button" id="kb-copy-english" class="btn btn-secondary btn-sm">Copy English</button>
+            <button type="button" id="kb-speak" class="btn btn-secondary btn-sm">Listen</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="ref-chart-title">
+        <h2 id="ref-chart-title" style="margin-top:0;">Quick Braille Alphabet Reference (Click any cell to insert)</h2>
+        <div id="alphabet-ref-grid" style="display:flex;flex-wrap:wrap;gap:0.5rem;"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/offline_braille.js"></script>
+  <script src="/js/offline_db.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/keyboard.js"></script>
+</body>
+</html>

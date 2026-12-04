@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrailleX — Breaking Barriers Through Braille</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="top-nav">
+    <a href="/index.html" class="brand-lockup">
+      <img src="/assets/logo.svg" alt="BrailleX logo">
+      <span>BrailleX</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#accessibility">Accessibility</a>
+      <a href="#help-section">Help</a>
+      <a href="/login.html" class="btn btn-outline-light btn-sm">Sign In</a>
+      <a href="/register.html" class="btn btn-primary btn-sm">Get Started</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="badge" style="background:rgba(255,255,255,0.16);color:#ffffff;">Assistive Communication Ecosystem</span>
+          <h1>Breaking Barriers Through Braille.</h1>
+          <p>
+            BrailleX connects visually impaired and sighted people through seamless two-way Grade 1 Braille
+            translation, a virtual six-dot keyboard, PDF conversion, Braille dot image recognition,
+            BrailleX Voice assistant, and interactive learning.
+          </p>
+          <div class="hero-actions">
+            <a href="/register.html" class="btn btn-primary">Get Started Free</a>
+            <a href="/login.html" class="btn btn-outline-light">Sign In</a>
+            <a href="/offline.html" class="btn btn-outline-light">Try Offline Translator</a>
+          </div>
+        </div>
+        <div class="card" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.18);color:#ffffff;">
+          <h2 style="margin-top:0;font-size:1.25rem;">Live Grade 1 Braille Preview</h2>
+          <p style="font-size:0.95rem;color:#dbeafe;">
+            Accurate handling of capitalization indicators (⠠), numeric signs (⠼), punctuation, and full-document workflows.
+          </p>
+          <div class="braille-display" style="background:#081124;color:#ffffff;border-color:#60a5fa;min-height:90px;">
+            ⠠⠃⠗⠁⠊⠇⠇⠑⠠⠭ ⠼⠃⠚⠃⠋
+          </div>
+          <p style="margin:0.75rem 0 0;font-size:0.9rem;color:#bfdbfe;">
+            English: <strong>BrailleX 2026</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section container">
+      <h2 class="section-title">Complete Assistive Capabilities</h2>
+      <p class="section-subtitle">Every tool is integrated into one accessible, offline-ready web platform.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Two-Way Braille Translator</h3>
+          <p>Convert English to Grade 1 Braille and decode Braille back to English with full indicator state-machine support.</p>
+        </article>
+        <article class="card">
+          <h3>Six-Dot & Numeric Keyboard</h3>
+          <p>Type Braille cells on desktop or touchscreen using clickable dots 1–6, Perkins keyboard shortcuts, or the numeric pad.</p>
+        </article>
+        <article class="card">
+          <h3>PDF to Braille Converter</h3>
+          <p>Extract multi-page PDFs with page selection, pause/resume/stop controls, and export vector-dot Braille PDFs.</p>
+        </article>
+        <article class="card">
+          <h3>Image Recognition & OCR</h3>
+          <p>Extract printed English via Tesseract OCR or detect Braille dot matrices via our dedicated OpenCV pipeline.</p>
+        </article>
+        <article class="card">
+          <h3>BrailleX Voice Assistant</h3>
+          <p>Speak voice commands, listen with offline pyttsx3 or browser speech, and adjust volume and reading speed.</p>
+        </article>
+        <article class="card">
+          <h3>Braille Learning Centre</h3>
+          <p>Explore interactive A–Z, 0–9, and punctuation charts, Grade 1 vs Grade 2 lessons, typing drills, and quizzes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section" style="background:var(--bg-elevated);">
+      <div class="container">
+        <h2 class="section-title">How BrailleX Works</h2>
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge">Step 1</span>
+            <h3>Create Your Profile</h3>
+            <p>Sign up and choose light, dark, or high-contrast mode, adjustable font sizes, and voice preferences.</p>
+          </div>
+          <div class="card">
+            <span class="badge">Step 2</span>
+            <h3>Translate, Scan or Type</h3>
+            <p>Use text, the virtual six-dot keyboard, PDF uploads, image scans, or voice commands in one place.</p>
+          </div>
+          <div class="card">
+            <span class="badge">Step 3</span>
+            <h3>Listen, Save & Export</h3>
+            <p>Listen with text-to-speech, export formatted Braille PDFs, or sync offline work automatically when back online.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="accessibility" class="section container">
+      <h2 class="section-title">Designed for Accessibility First</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Screen Reader & Keyboard Ready</h3>
+          <p>Semantic landmarks, skip-to-content links, ARIA live status announcements, visible focus rings, and Perkins-style keyboard shortcuts (`F/D/S` and `J/K/L`) ensure effortless non-visual navigation.</p>
+        </div>
+        <div class="card">
+          <h3>Offline PWA Architecture</h3>
+          <p>Install BrailleX on desktop or mobile. Core Grade 1 translation, virtual keyboard, and local settings continue working offline via Service Worker caching and IndexedDB.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="help-section" class="site-footer">
+    <div class="container grid-3">
+      <div>
+        <h3 style="color:#ffffff;margin-top:0;">About BrailleX</h3>
+        <p>BrailleX — Breaking Barriers Through Braille. Built to empower communication and literacy for visually impaired and sighted communities.</p>
+      </div>
+      <div>
+        <h3 style="color:#ffffff;margin-top:0;">Help & Keyboard Tips</h3>
+        <ul style="padding-left:1.1rem;margin:0;">
+          <li>Use <strong>Tab</strong> / <strong>Shift+Tab</strong> to navigate controls.</li>
+          <li>On Virtual Keyboard: keys <strong>F, D, S</strong> toggle dots 1–3; <strong>J, K, L</strong> toggle dots 4–6.</li>
+          <li>Offline OCR/ASR requires local engines; Grade 1 translation works 100% offline.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color:#ffffff;margin-top:0;">Contact & Support</h3>
+        <p>Email: support@braillex.local<br>API Docs: <a href="/docs" style="color:#93c5fd;">/docs (OpenAPI)</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/offline_braille.js"></script>
+  <script src="/js/offline_db.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

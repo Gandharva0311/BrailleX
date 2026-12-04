@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — BrailleX</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <a href="#page-main-content" class="skip-link">Skip to dashboard content</a>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main-content" class="page-content">
+      <section class="card" style="margin-bottom:1.25rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <h2 id="welcome-heading" style="margin:0;">Welcome to BrailleX</h2>
+          <p id="profile-summary" style="margin:0.25rem 0 0;color:var(--text-secondary);">Loading profile...</p>
+        </div>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <a href="/translator.html" class="btn btn-primary">New Translation</a>
+          <a href="/keyboard.html" class="btn btn-secondary">Open 6-Dot Keyboard</a>
+        </div>
+      </section>
+
+      <section aria-label="Usage Metrics" class="grid-3" style="margin-bottom:1.25rem;">
+        <div class="stat-card"><div class="stat-label">Total Translations</div><div class="stat-value" id="stat-total-translations">0</div></div>
+        <div class="stat-card"><div class="stat-label">English → Braille</div><div class="stat-value" id="stat-en-braille">0</div></div>
+        <div class="stat-card"><div class="stat-label">Braille → English</div><div class="stat-value" id="stat-braille-en">0</div></div>
+        <div class="stat-card"><div class="stat-label">Documents & PDFs</div><div class="stat-value" id="stat-docs">0</div></div>
+        <div class="stat-card"><div class="stat-label">Voice Interactions</div><div class="stat-value" id="stat-voice">0</div></div>
+        <div class="stat-card"><div class="stat-label">Lessons Completed</div><div class="stat-value" id="stat-lessons">0</div></div>
+      </section>
+
+      <section aria-label="Quick Access Tools" class="grid-4" style="margin-bottom:1.25rem;">
+        <a href="/translator.html" class="card"><strong>Text Translator</strong><br><small>Two-way Grade 1 conversion</small></a>
+        <a href="/pdf_converter.html" class="card"><strong>PDF Converter</strong><br><small>Extract & export Braille PDFs</small></a>
+        <a href="/image_recognition.html" class="card"><strong>Image Recognition</strong><br><small>OCR & Braille dot detection</small></a>
+        <a href="/voice_assistant.html" class="card"><strong>Voice Assistant</strong><br><small>Commands & speech synthesis</small></a>
+      </section>
+
+      <section class="card" style="margin-bottom:1.25rem;">
+        <h3 style="margin-top:0;">7-Day Translation Activity (Blue: EN→Braille · Teal: Braille→EN)</h3>
+        <canvas id="usage-chart" class="chart-canvas" aria-label="Bar chart of daily translations over the last 7 days"></canvas>
+      </section>
+
+      <div class="grid-2">
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 style="margin-top:0;">Recent Translations</h3>
+            <a href="/history.html">View All</a>
+          </div>
+          <div id="recent-translations-list">Loading...</div>
+        </section>
+        <section class="card">
+          <h3 style="margin-top:0;">Recent Activities</h3>
+          <div id="recent-activities-list">Loading...</div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/offline_braille.js"></script>
+  <script src="/js/offline_db.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

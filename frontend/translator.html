@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Translator — BrailleX</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <a href="#page-main-content" class="skip-link">Skip to translator</a>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main-content" class="page-content">
+      <div class="grid-2">
+        <!-- English to Braille -->
+        <section class="card" aria-labelledby="en-to-br-title">
+          <h2 id="en-to-br-title" style="margin-top:0;">English → Grade 1 Braille</h2>
+          <div class="form-group">
+            <label for="en-input">English Text Input</label>
+            <textarea id="en-input" rows="5" placeholder="Type or paste English text (e.g. Hello World 2026!)..."></textarea>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;">
+            <button type="button" id="btn-en-translate" class="btn btn-primary">Translate</button>
+            <button type="button" id="btn-en-save" class="btn btn-secondary">Translate & Save</button>
+            <button type="button" id="btn-en-clear" class="btn btn-secondary">Clear</button>
+          </div>
+          <div class="form-group">
+            <label for="en-braille-output">Braille Output</label>
+            <div id="en-braille-output" class="braille-display" aria-live="polite" tabindex="0"></div>
+          </div>
+          <div id="en-unsupported-box" class="badge badge-warning" style="display:none;width:100%;padding:0.6rem;border-radius:8px;margin-bottom:0.8rem;"></div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" id="btn-en-copy" class="btn btn-secondary btn-sm">Copy Braille</button>
+            <button type="button" id="btn-en-download" class="btn btn-secondary btn-sm">Download .TXT</button>
+            <button type="button" id="btn-en-listen" class="btn btn-secondary btn-sm">Listen (TTS)</button>
+          </div>
+        </section>
+
+        <!-- Braille to English -->
+        <section class="card" aria-labelledby="br-to-en-title">
+          <h2 id="br-to-en-title" style="margin-top:0;">Braille → English</h2>
+          <div class="form-group">
+            <label for="br-input">Unicode Braille Input</label>
+            <textarea id="br-input" rows="5" placeholder="Paste Unicode Braille cells (e.g. ⠠⠓⠑⠇⠇⠕ ⠼⠃⠚⠃⠋)..." style="font-size:1.35rem;"></textarea>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;">
+            <button type="button" id="btn-br-translate" class="btn btn-primary">Translate & Save</button>
+            <button type="button" id="btn-br-clear" class="btn btn-secondary">Clear</button>
+          </div>
+          <div class="form-group">
+            <label for="br-english-output">English Output</label>
+            <div id="br-english-output" class="braille-display" style="font-family:inherit;font-size:1.15rem;letter-spacing:normal;" aria-live="polite" tabindex="0"></div>
+          </div>
+          <div id="br-unsupported-box" class="badge badge-warning" style="display:none;width:100%;padding:0.6rem;border-radius:8px;margin-bottom:0.8rem;"></div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" id="btn-br-copy" class="btn btn-secondary btn-sm">Copy English</button>
+            <button type="button" id="btn-br-download" class="btn btn-secondary btn-sm">Download .TXT</button>
+            <button type="button" id="btn-br-listen" class="btn btn-secondary btn-sm">Listen (TTS)</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/offline_braille.js"></script>
+  <script src="/js/offline_db.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/translator.js"></script>
+</body>
+</html>

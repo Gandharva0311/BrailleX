@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline Mode — BrailleX</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <header class="top-nav">
+    <a href="/index.html" class="brand-lockup">
+      <img src="/assets/logo.svg" alt="BrailleX logo">
+      <span>BrailleX Offline</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/index.html">Home</a>
+      <a href="/dashboard.html">Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="container section">
+    <div class="card" style="margin-bottom:1.25rem;">
+      <span class="badge badge-warning">Offline PWA Mode</span>
+      <h1 style="margin:0.5rem 0;">Offline English ↔ Grade 1 Braille</h1>
+      <p style="color:var(--text-secondary);">
+        Text-to-Braille, Braille-to-English, local history, and accessibility settings continue working offline.
+        PDF rendering, server OCR, and cloud sync require an active connection to the BrailleX server.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2 style="margin-top:0;">English → Braille (Offline)</h2>
+        <textarea id="off-en-in" rows="4" placeholder="Enter English text..."></textarea>
+        <div style="margin:0.75rem 0;">
+          <button type="button" id="off-en-btn" class="btn btn-primary">Convert Offline</button>
+        </div>
+        <div id="off-en-out" class="braille-display" aria-live="polite"></div>
+      </section>
+      <section class="card">
+        <h2 style="margin-top:0;">Braille → English (Offline)</h2>
+        <textarea id="off-br-in" rows="4" placeholder="Paste Braille cells..."></textarea>
+        <div style="margin:0.75rem 0;">
+          <button type="button" id="off-br-btn" class="btn btn-primary">Decode Offline</button>
+        </div>
+        <div id="off-br-out" class="braille-display" style="font-family:inherit;font-size:1.15rem;letter-spacing:normal;" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/offline_braille.js"></script>
+  <script src="/js/offline_db.js"></script>
+  <script>
+    document.getElementById("off-en-btn").addEventListener("click", async () => {
+      const txt = document.getElementById("off-en-in").value;
+      const res = window.OfflineBraille.encode(txt);
+      document.getElementById("off-en-out").textContent = res.braille;
+      await window.OfflineDB.saveOfflineTranslation({ original_input: txt, translated_output: res.braille, direction: "en_to_braille", synced: false });
+    });
+    document.getElementById("off-br-btn").addEventListener("click", async () => {
+      const br = document.getElementById("off-br-in").value;
+      const res = window.OfflineBraille.decode(br);
+      document.getElementById("off-br-out").textContent = res.text;
+      await window.OfflineDB.saveOfflineTranslation({ original_input: br, translated_output: res.text, direction: "braille_to_en", synced: false });
+    });
+  </script>
+</body>
+</html>

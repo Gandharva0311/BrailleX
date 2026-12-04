@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrailleX Voice Assistant — BrailleX</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <a href="#page-main-content" class="skip-link">Skip to voice assistant</a>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main-content" class="page-content">
+      <div class="grid-2" style="margin-bottom:1.25rem;">
+        <section class="card">
+          <h2 style="margin-top:0;">BrailleX Voice Input & Commands</h2>
+          <p id="mic-permission-status" style="color:var(--text-secondary);">Click "Start Voice Input" to speak a command, or type a command manually below.</p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;">
+            <button type="button" id="btn-start-mic" class="btn btn-primary">Start Voice Input (Mic)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-sample-cmd="Translate to Braille: Hello BrailleX">Try: Translate to Braille</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-sample-cmd="Open PDF converter">Try: Open PDF Converter</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-sample-cmd="Open Braille keyboard">Try: Open Keyboard</button>
+          </div>
+
+          <div class="form-group">
+            <label for="voice-command-input">Voice Command or Spoken Text</label>
+            <input type="text" id="voice-command-input" class="form-control" placeholder="e.g., Translate to Braille: Good morning">
+          </div>
+          <div class="form-group">
+            <label for="voice-context-input">Context / Text to Read or Convert</label>
+            <textarea id="voice-context-input" rows="3" placeholder="Optional text for 'Read the output' or conversion..."></textarea>
+          </div>
+          <button type="button" id="btn-run-voice-cmd" class="btn btn-primary">Execute Voice Command</button>
+
+          <hr style="margin:1.1rem 0;border:none;border-top:1px solid var(--border-subtle);">
+          <div class="form-group">
+            <label for="voice-audio-file">Offline Audio Transcription (.wav)</label>
+            <div style="display:flex;gap:0.5rem;">
+              <input type="file" id="voice-audio-file" class="form-control" accept=".wav,.ogg,.webm,.flac,.mp3">
+              <button type="button" id="btn-upload-audio" class="btn btn-secondary btn-sm">Transcribe</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 style="margin-top:0;">Speech Output & Audio Controls</h2>
+          <div id="voice-spoken-status" class="badge" style="display:block;padding:0.65rem;border-radius:8px;margin-bottom:0.85rem;">Assistant ready.</div>
+          <div id="voice-output-display" class="braille-display" style="min-height:110px;" aria-live="polite"></div>
+
+          <div class="grid-2" style="margin-top:1rem;">
+            <label style="display:flex;align-items:center;gap:0.5rem;"><input type="checkbox" id="voice-enabled-toggle" checked> Voice Output ON</label>
+            <button type="button" id="voice-mute-toggle" class="btn btn-secondary btn-sm">Mute</button>
+          </div>
+
+          <div class="grid-2" style="margin-top:0.75rem;">
+            <div class="form-group">
+              <label for="voice-volume">Volume</label>
+              <input type="range" id="voice-volume" min="0" max="1" step="0.1" value="1">
+            </div>
+            <div class="form-group">
+              <label for="voice-rate">Speech Rate</label>
+              <input type="range" id="voice-rate" min="0.5" max="2" step="0.1" value="1">
+            </div>
+          </div>
+
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.5rem;">
+            <button type="button" id="btn-tts-play" class="btn btn-primary btn-sm">Read Aloud</button>
+            <button type="button" id="btn-tts-offline-wav" class="btn btn-secondary btn-sm">Generate Offline WAV</button>
+            <button type="button" id="btn-tts-repeat" class="btn btn-secondary btn-sm">Repeat</button>
+            <button type="button" id="btn-tts-pause" class="btn btn-secondary btn-sm">Pause</button>
+            <button type="button" id="btn-tts-resume" class="btn btn-secondary btn-sm">Resume</button>
+            <button type="button" id="btn-tts-stop" class="btn btn-danger btn-sm">Stop</button>
+          </div>
+          <audio id="offline-audio-player" controls style="display:none;width:100%;margin-top:0.85rem;"></audio>
+        </section>
+      </div>
+
+      <section class="card">
+        <h3 style="margin-top:0;">Recent Speech History</h3>
+        <div id="voice-history-list">Loading...</div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/offline_braille.js"></script>
+  <script src="/js/offline_db.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/voice.js"></script>
+</body>
+</html>

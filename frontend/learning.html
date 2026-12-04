@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Braille Learning Centre — BrailleX</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <a href="#page-main-content" class="skip-link">Skip to Braille learning centre</a>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main-content" class="page-content">
+      <section class="card" style="margin-bottom:1.25rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+          <div>
+            <h2 style="margin:0;">Learning Progress</h2>
+            <p id="learning-progress-text" style="margin:0.25rem 0;color:var(--text-secondary);">Loading progress...</p>
+          </div>
+          <div class="form-group" style="margin:0;min-width:200px;">
+            <label for="lesson-category-filter">Difficulty Level</label>
+            <select id="lesson-category-filter" class="form-control">
+              <option value="all">All Levels</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced (Grade 1 vs Grade 2)</option>
+            </select>
+          </div>
+        </div>
+        <div class="progress-track" style="margin-top:0.75rem;">
+          <div id="learning-progress-fill" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-bottom:1.25rem;">
+        <h2 style="margin-top:0;">Interactive Braille Reference Charts (Click any cell for Audio Pronunciation)</h2>
+        <h3>Alphabet A–Z</h3>
+        <div id="learning-alphabet-chart" style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1rem;"></div>
+        <h3>Numbers 0–9</h3>
+        <div id="learning-numbers-chart" style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1rem;"></div>
+        <h3>Common Punctuation</h3>
+        <div id="learning-punct-chart" style="display:flex;flex-wrap:wrap;gap:0.45rem;"></div>
+      </section>
+
+      <section style="margin-bottom:1.25rem;">
+        <h2>Structured Lessons</h2>
+        <div id="lessons-container" class="grid-2"></div>
+      </section>
+
+      <div class="grid-2">
+        <section class="card">
+          <h2 style="margin-top:0;">Interactive Reading & Typing Practice</h2>
+          <p>Read the Braille word below and type the matching English word:</p>
+          <div id="practice-target-braille" class="braille-display" style="min-height:70px;text-align:center;"></div>
+          <p class="sr-only">Target word hint: <span id="practice-target-char"></span></p>
+          <div class="form-group" style="margin-top:0.85rem;">
+            <label for="practice-typing-input">Your English Answer</label>
+            <input type="text" id="practice-typing-input" class="form-control" placeholder="Type decoded word...">
+          </div>
+          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+            <button type="button" id="btn-practice-check" class="btn btn-primary btn-sm">Check Answer</button>
+            <button type="button" id="btn-practice-next" class="btn btn-secondary btn-sm">Next Word</button>
+            <span id="practice-feedback"></span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 style="margin-top:0;">Interactive Knowledge Quiz</h2>
+          <form id="learning-quiz-form"></form>
+          <div id="learning-quiz-result"></div>
+          <h3>Recent Quiz Scores</h3>
+          <ul id="learning-attempts-list"></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/offline_braille.js"></script>
+  <script src="/js/offline_db.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/learning.js"></script>
+</body>
+</html>

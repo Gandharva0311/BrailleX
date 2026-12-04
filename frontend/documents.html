@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Library — BrailleX</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <a href="#page-main-content" class="skip-link">Skip to document library</a>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main-content" class="page-content">
+      <section class="card" style="margin-bottom:1.25rem;">
+        <h2 style="margin-top:0;">Upload Document (.PDF, .TXT, .BRF)</h2>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+          <input type="file" id="doc-file-input" class="form-control" style="max-width:420px;" accept=".pdf,.txt,.brf">
+          <button type="button" id="doc-upload-btn" class="btn btn-primary">Upload & Convert</button>
+        </div>
+      </section>
+
+      <section class="card" style="overflow-x:auto;margin-bottom:1.25rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Display Name</th>
+              <th>Type</th>
+              <th>Size</th>
+              <th>Status</th>
+              <th>Uploaded</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="doc-table-body">
+            <tr><td colspan="6">Loading documents...</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="doc-preview-card" class="card" style="display:none;">
+        <h3 style="margin-top:0;">Document Preview: <span id="doc-preview-title"></span></h3>
+        <div class="grid-2">
+          <div>
+            <h4>Original Content</h4>
+            <pre id="doc-preview-original" style="white-space:pre-wrap;background:var(--bg-elevated);padding:1rem;border-radius:8px;max-height:300px;overflow:auto;"></pre>
+          </div>
+          <div>
+            <h4>Converted Output</h4>
+            <pre id="doc-preview-converted" style="white-space:pre-wrap;background:var(--bg-elevated);padding:1rem;border-radius:8px;max-height:300px;overflow:auto;font-size:1.15rem;"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/offline_braille.js"></script>
+  <script src="/js/offline_db.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/documents.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Console — BrailleX</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <a href="#page-main-content" class="skip-link">Skip to admin console</a>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main-content" class="page-content">
+      <section class="grid-3" style="margin-bottom:1.25rem;">
+        <div class="stat-card"><div class="stat-label">Registered Users</div><div class="stat-value" id="adm-total-users">0</div></div>
+        <div class="stat-card"><div class="stat-label">Active Users</div><div class="stat-value" id="adm-active-users">0</div></div>
+        <div class="stat-card"><div class="stat-label">Total Translations</div><div class="stat-value" id="adm-total-trans">0</div></div>
+        <div class="stat-card"><div class="stat-label">PDF Conversions</div><div class="stat-value" id="adm-pdf-count">0</div></div>
+        <div class="stat-card"><div class="stat-label">Image Scans</div><div class="stat-value" id="adm-image-count">0</div></div>
+        <div class="stat-card"><div class="stat-label">Voice Interactions</div><div class="stat-value" id="adm-voice-count">0</div></div>
+      </section>
+
+      <section class="card" style="margin-bottom:1.25rem;">
+        <h2 style="margin-top:0;">Application Health</h2>
+        <div id="adm-health-info" style="display:flex;gap:0.6rem;flex-wrap:wrap;">Loading health...</div>
+      </section>
+
+      <section class="card" style="margin-bottom:1.25rem;overflow-x:auto;">
+        <h2 style="margin-top:0;">User Management</h2>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="adm-users-body"></tbody>
+        </table>
+      </section>
+
+      <div class="grid-2">
+        <section class="card" style="overflow-x:auto;">
+          <h2 style="margin-top:0;">Recent System & Error Logs</h2>
+          <table>
+            <thead><tr><th>Level</th><th>Module</th><th>Message</th><th>Time</th></tr></thead>
+            <tbody id="adm-logs-body"></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h2 style="margin-top:0;">Educational Content Manager</h2>
+          <ul id="adm-lessons-list" style="padding-left:1.2rem;"></ul>
+          <hr style="margin:1rem 0;border:none;border-top:1px solid var(--border-subtle);">
+          <h3>Add New Lesson</h3>
+          <form id="adm-new-lesson-form">
+            <div class="form-group"><label for="adm-lesson-slug">Slug</label><input type="text" id="adm-lesson-slug" class="form-control" required></div>
+            <div class="form-group"><label for="adm-lesson-title">Title</label><input type="text" id="adm-lesson-title" class="form-control" required></div>
+            <div class="form-group">
+              <label for="adm-lesson-category">Category</label>
+              <select id="adm-lesson-category" class="form-control">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="adm-lesson-desc">Description</label><input type="text" id="adm-lesson-desc" class="form-control" required></div>
+            <div class="form-group"><label for="adm-lesson-content">Content</label><textarea id="adm-lesson-content" rows="3" required></textarea></div>
+            <button type="submit" class="btn btn-primary btn-sm">Publish Lesson</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/offline_braille.js"></script>
+  <script src="/js/offline_db.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
