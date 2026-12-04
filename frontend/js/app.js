@@ -10,8 +10,7 @@ window.BrailleApp = (function () {
     { href: "/learning.html", label: "Braille Learning", key: "learning" },
     { href: "/history.html", label: "Translation History", key: "history" },
     { href: "/documents.html", label: "Document Library", key: "documents" },
-    { href: "/settings.html", label: "Settings", key: "settings" },
-    { href: "/index.html#help-section", label: "Help and Support", key: "help" }
+    { href: "/settings.html", label: "Settings", key: "settings" }
   ];
 
   function registerServiceWorker() {
